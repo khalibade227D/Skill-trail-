@@ -5,3 +5,7 @@
 body {
     @apply bg-slate-50 min-h-screen p-8 text-slate-800;
 }
+table {
+    margin: 5%;
+    height: 100vh;
+}

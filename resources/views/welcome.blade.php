@@ -7,6 +7,7 @@
       @vite(['resources/css/app.css', 'resources/js/app.js'])
     <title>CRUD Students</title>
 </head>
+
 <body>
 <table>
     <thead class="round bg-slate-900">
