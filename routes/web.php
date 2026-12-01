@@ -1,7 +1,5 @@
 <?php
 
-use App\Http\Controllers\SkillLogController;
-use App\Http\Controllers\studentController;
 use Illuminate\Support\Facades\Route;
 
 /**
@@ -24,10 +22,9 @@ use Illuminate\Support\Facades\Route;
  */
 
 // Home Page: SkillTrail Learning Dashboard
-Route::get('/', [SkillLogController::class, 'index'])->name('skills.index');
+Route::get('/',function(){
 
-// Resource Routes for full CRUD operations
-Route::resource('skills', SkillLogController::class)->except(['index', 'show']);
+return view('home');
+});
 
-// Previous student practice route (preserved for reference)
-Route::get('/students', [studentController::class, 'index'])->name('ALLstudents');
+;

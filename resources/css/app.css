@@ -2,10 +2,6 @@
 @source '../../vendor/laravel/framework/src/Illuminate/Pagination/resources/views/*.blade.php';
 @source '../../storage/framework/views/*.php';
 
-body {
+/* body {
     @apply bg-slate-50 min-h-screen p-8 text-slate-800;
-}
-table {
-    margin: 5%;
-    height: 100vh;
-}
+} */
