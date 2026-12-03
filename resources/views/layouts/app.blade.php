@@ -14,8 +14,17 @@
         <div class="max-w-5xl mx-auto px-4 py-4 flex justify-between items-center">
             <a href="/" class="text-xl font-bold text-indigo-600">Study Tracker</a>
             <div class="flex items-center gap-4">
-                <a href="/login" class="hover:text-indigo-600">Log in</a>
-                <a href="/register" class="bg-indigo-600 text-white px-4 py-2 rounded-lg hover:bg-indigo-700">Sign up</a>
+               @auth
+        <a href="/dashboard" class="hover:text-indigo-600">Dashboard</a>
+        <span class="text-gray-500">{{ auth()->user()->name }}</span>
+        <form method="POST" action="/logout">
+            @csrf
+            <button type="submit" class="text-red-600 hover:underline">Log out</button>
+        </form>
+    @else
+        <a href="/login" class="hover:text-indigo-600">Log in</a>
+        <a href="/register" class="bg-indigo-600 text-white px-4 py-2 rounded-lg hover:bg-indigo-700">Sign up</a>
+    @endauth
             </div>
         </div>
     </nav>

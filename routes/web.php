@@ -1,6 +1,5 @@
 <?php
 
-use Illuminate\Support\Facades\Route;
 
 /**
  * SkillTrail Routes
@@ -21,10 +20,21 @@ use Illuminate\Support\Facades\Route;
  *    - DELETE /skills/{id}      (skills.destroy) -> Deletes an entry
  */
 
-// Home Page: SkillTrail Learning Dashboard
-Route::get('/',function(){
+use App\Http\Controllers\LoginController;
+use App\Http\Controllers\RegisterController;
+use Illuminate\Support\Facades\Route;
 
-return view('home');
+Route::get('/', function () {
+    return view('home');
 });
 
-;
+Route::get('/register', [RegisterController::class, 'show']);
+Route::post('/register', [RegisterController::class, 'store']);
+
+Route::get('/login', [LoginController::class, 'show'])->name('login');
+Route::post('/login', [LoginController::class, 'store']);
+Route::post('/logout', [LoginController::class, 'destroy']);
+
+Route::get('/dashboard', function () {
+    return view('dashboard');
+});
